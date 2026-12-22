@@ -1,0 +1,158 @@
+{
+  "id": "auth-default",
+  "name": "Signed in as the default user",
+  "type": "mobile",
+  "steps": [
+    {
+      "when": {
+        "op": "mobile.type",
+        "with": {
+          "text": "${secret:SERVER_URL}",
+          "locator": {
+            "by": "uiautomator",
+            "value": "new UiSelector().resourceId(\"server_form.server_url.input\")"
+          },
+          "fingerprint": {
+            "kind": "EditText",
+            "label": "server_form.server_url.input",
+            "within": {
+              "by": "accessibilityId",
+              "value": "Enter Server URL"
+            }
+          }
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.type",
+        "with": {
+          "text": "${secret:DISPLAY_NAME}",
+          "locator": {
+            "by": "uiautomator",
+            "value": "new UiSelector().resourceId(\"server_form.server_display_name.input\")"
+          },
+          "fingerprint": {
+            "kind": "EditText",
+            "label": "server_form.server_display_name.input",
+            "within": {
+              "by": "accessibilityId",
+              "value": "Display Name"
+            }
+          }
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.hideKeyboard"
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.tap",
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "Connect"
+          },
+          "fallbacks": [
+            {
+              "by": "uiautomator",
+              "value": "new UiSelector().resourceId(\"server_form.connect.button\")"
+            }
+          ],
+          "fingerprint": {
+            "kind": "Button",
+            "label": "Connect",
+            "accessibilityId": "Connect"
+          }
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.type",
+        "with": {
+          "text": "${secret:MATTERMOST_USERNAME}",
+          "locator": {
+            "by": "uiautomator",
+            "value": "new UiSelector().resourceId(\"login_form.username.input\")"
+          },
+          "fingerprint": {
+            "kind": "EditText",
+            "label": "login_form.username.input",
+            "within": {
+              "by": "accessibilityId",
+              "value": "Email or Username"
+            }
+          }
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.type",
+        "with": {
+          "text": "${secret:MATTERMOST_PASSWORD}",
+          "locator": {
+            "by": "uiautomator",
+            "value": "new UiSelector().resourceId(\"login_form.password.input\")"
+          },
+          "fingerprint": {
+            "kind": "EditText",
+            "label": "login_form.password.input",
+            "within": {
+              "by": "accessibilityId",
+              "value": "Password"
+            }
+          }
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.hideKeyboard"
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.tap",
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "Log In"
+          },
+          "fallbacks": [
+            {
+              "by": "uiautomator",
+              "value": "new UiSelector().resourceId(\"login_form.signin.button\")"
+            }
+          ],
+          "fingerprint": {
+            "kind": "Button",
+            "label": "Log In",
+            "accessibilityId": "Log In"
+          }
+        }
+      }
+    }
+  ],
+  "ready": [
+    {
+      "then": {
+        "op": "mobile.expectVisible",
+        "with": {
+          "locator": {
+            "by": "uiautomator",
+            "value": "new UiSelector().resourceId(\"channel_list.screen\")"
+          },
+          "fingerprint": {
+            "kind": "ViewGroup",
+            "label": "channel_list.screen"
+          }
+        }
+      }
+    }
+  ]
+}

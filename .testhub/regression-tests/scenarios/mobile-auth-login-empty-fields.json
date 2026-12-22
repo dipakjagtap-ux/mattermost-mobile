@@ -1,0 +1,105 @@
+{
+  "tags": [
+    "mobile-all-flows",
+    "negative"
+  ],
+  "flow": "Authentication",
+  "steps": [
+    {
+      "given": {
+        "op": "mobile.launch"
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.type",
+        "with": {
+          "text": "${secret:SERVER_URL}",
+          "locator": {
+            "by": "uiautomator",
+            "value": "new UiSelector().resourceId(\\\"server_form.server_url.input\\\")"
+          }
+        }
+      }
+    },
+    {
+      "and": {
+        "with": {
+          "text": "${secret:DISPLAY_NAME}",
+          "locator": {
+            "by": "uiautomator",
+            "value": "new UiSelector().resourceId(\\\"server_form.server_display_name.input\\\")"
+          }
+        },
+        "op": "mobile.type"
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.hideKeyboard"
+      }
+    },
+    {
+      "and": {
+        "with": {
+          "fallbacks": [
+            {
+              "by": "uiautomator",
+              "value": "new UiSelector().resourceId(\\\"server_form.connect.button\\\")"
+            }
+          ],
+          "locator": {
+            "by": "accessibilityId",
+            "value": "Connect"
+          }
+        },
+        "op": "mobile.tap"
+      }
+    },
+    {
+      "and": {
+        "with": {
+          "timeoutMs": 60000,
+          "locator": {
+            "by": "uiautomator",
+            "value": "new UiSelector().resourceId(\\\"login_form.username.input\\\")"
+          }
+        },
+        "op": "mobile.expectVisible"
+      }
+    },
+    {
+      "and": {
+        "with": {
+          "locator": {
+            "value": "Log In",
+            "by": "accessibilityId"
+          },
+          "fallbacks": [
+            {
+              "value": "new UiSelector().resourceId(\\\"login_form.signin.button\\\")",
+              "by": "uiautomator"
+            }
+          ]
+        },
+        "op": "mobile.tap"
+      }
+    },
+    {
+      "then": {
+        "with": {
+          "locator": {
+            "by": "uiautomator",
+            "value": "new UiSelector().resourceId(\\\"login_form.username.input.error\\\")"
+          },
+          "timeoutMs": 30000
+        },
+        "op": "mobile.expectVisible"
+      }
+    }
+  ],
+  "id": "mobile-auth-login-empty-fields",
+  "name": "Sign-in with empty credentials shows validation error",
+  "type": "mobile",
+  "priority": "medium"
+}

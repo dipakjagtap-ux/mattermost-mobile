@@ -1,0 +1,73 @@
+{
+  "id": "mobile-auth-logout",
+  "name": "User can log out and returns to the server screen",
+  "type": "mobile",
+  "flow": "Authentication",
+  "tags": [
+    "mobile-all-flows"
+  ],
+  "restoreFrom": {
+    "setup": "auth-default",
+    "fresh": true
+  },
+  "steps": [
+    {
+      "given": {
+        "op": "mobile.launch"
+      }
+    },
+    {
+      "when": {
+        "op": "mobile.tap",
+        "with": {
+          "locator": {
+            "by": "uiautomator",
+            "value": "new UiSelector().resourceId(\"tab_bar.account.tab\")"
+          }
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.tap",
+        "with": {
+          "locator": {
+            "by": "uiautomator",
+            "value": "new UiSelector().resourceId(\"account.logout.option\")"
+          },
+          "timeoutMs": 30000
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.tap",
+        "with": {
+          "locator": {
+            "by": "id",
+            "value": "android:id/button1"
+          },
+          "fallbacks": [
+            {
+              "by": "text",
+              "value": "LOG OUT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "then": {
+        "op": "mobile.expectVisible",
+        "with": {
+          "locator": {
+            "by": "uiautomator",
+            "value": "new UiSelector().resourceId(\"server_header.title.connect_to_server\")"
+          },
+          "timeoutMs": 30000
+        }
+      }
+    }
+  ],
+  "priority": "medium"
+}

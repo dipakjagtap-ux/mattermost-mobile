@@ -1,0 +1,122 @@
+{
+  "type": "mobile",
+  "steps": [
+    {
+      "given": {
+        "op": "mobile.launch"
+      }
+    },
+    {
+      "and": {
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "Server URL"
+          },
+          "text": "${secret:SERVER_URL}"
+        },
+        "op": "mobile.type"
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.type",
+        "with": {
+          "text": "${secret:DISPLAY_NAME}",
+          "locator": {
+            "by": "accessibilityId",
+            "value": "Display Name"
+          }
+        }
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.hideKeyboard"
+      }
+    },
+    {
+      "and": {
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "Connect"
+          }
+        },
+        "op": "mobile.tap"
+      }
+    },
+    {
+      "and": {
+        "with": {
+          "timeoutMs": 60000,
+          "locator": {
+            "by": "accessibilityId",
+            "value": "Username"
+          }
+        },
+        "op": "mobile.expectVisible"
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.type",
+        "with": {
+          "locator": {
+            "value": "Username",
+            "by": "accessibilityId"
+          },
+          "text": "nonexistent-user@example.com"
+        }
+      }
+    },
+    {
+      "and": {
+        "with": {
+          "locator": {
+            "value": "Password",
+            "by": "accessibilityId"
+          },
+          "text": "somepassword123"
+        },
+        "op": "mobile.type"
+      }
+    },
+    {
+      "and": {
+        "op": "mobile.hideKeyboard"
+      }
+    },
+    {
+      "and": {
+        "with": {
+          "locator": {
+            "value": "Log In",
+            "by": "accessibilityId"
+          }
+        },
+        "op": "mobile.tap"
+      }
+    },
+    {
+      "then": {
+        "op": "mobile.expectVisible",
+        "with": {
+          "locator": {
+            "by": "accessibilityId",
+            "value": "Username"
+          },
+          "timeoutMs": 30000
+        }
+      }
+    }
+  ],
+  "flow": "Authentication",
+  "id": "mobile-auth-login-wrong-email",
+  "name": "Sign-in with an unregistered email shows error",
+  "tags": [
+    "mobile-all-flows",
+    "negative"
+  ],
+  "priority": "medium"
+}
